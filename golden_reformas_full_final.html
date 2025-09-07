@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Golden Reformas | Reformas Integrales</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #fafafa;
+      color: #333;
+    }
+    header {
+      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+                  url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c") no-repeat center/cover;
+      color: #fff;
+      text-align: center;
+      padding: 150px 20px;
+    }
+    header h1 {
+      font-size: 3.2rem;
+      margin: 0;
+      color: #FFD700;
+    }
+    header p {
+      font-size: 1.3rem;
+      margin-top: 15px;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    nav {
+      background: #222;
+      padding: 15px;
+      text-align: center;
+    }
+    nav a {
+      color: #FFD700;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    section {
+      padding: 60px 20px;
+      max-width: 1100px;
+      margin: auto;
+    }
+    /* Servicios */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+      margin-top: 30px;
+    }
+    .service-box {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      overflow: hidden;
+      transition: transform .3s;
+    }
+    .service-box:hover {
+      transform: translateY(-5px);
+    }
+    .service-img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+    .service-content {
+      padding: 20px;
+    }
+    .service-icon {
+      background: #FFD700;
+      color: #000;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+    .service-content h3 {
+      margin: 0;
+      font-size: 1.2rem;
+    }
+    .service-content p {
+      margin-top: 8px;
+      font-size: 0.95rem;
+      color: #555;
+    }
+    /* CTA */
+    .cta {
+      background: #FFD700;
+      color: #000;
+      text-align: center;
+      padding: 40px 20px;
+      border-radius: 10px;
+      margin: 50px 0;
+    }
+    .cta h2 {
+      margin: 0 0 15px;
+    }
+    .cta a {
+      display: inline-block;
+      padding: 12px 30px;
+      background: #000;
+      color: #FFD700;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: background .3s;
+    }
+    .cta a:hover {
+      background: #333;
+    }
+    /* ¿Por qué elegirnos? */
+    .why-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      align-items: center;
+    }
+    .why-text {
+      flex: 1;
+      min-width: 280px;
+    }
+    .why-text h2 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+    }
+    .why-points {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+    .point {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .point-icon {
+      background: #FFD700;
+      border-radius: 50%;
+      width: 35px;
+      height: 35px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .why-image {
+      flex: 1;
+      min-width: 300px;
+      position: relative;
+    }
+    .why-image img {
+      width: 100%;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    .badge {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: #FFD700;
+      color: #000;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-weight: bold;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+    }
+    .counter {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      background: #fff;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-weight: bold;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+    }
+    /* Formulario */
+    .contact-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+    }
+    .contact-info {
+      flex: 1;
+      min-width: 250px;
+      background: #111;
+      color: white;
+      padding: 20px;
+      border-radius: 10px;
+    }
+    .contact-form {
+      flex: 2;
+      min-width: 300px;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+    }
+    form label {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+    form input, form select, form textarea {
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 1rem;
+    }
+    form button {
+      margin-top: 15px;
+      padding: 12px;
+      background: #FFD700;
+      border: none;
+      border-radius: 5px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    form button:hover {
+      background: #e6c200;
+    }
+    footer {
+      background: #111;
+      color: #bbb;
+      text-align: center;
+      padding: 30px 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Golden Reformas</h1>
+    <p>Reformas integrales para hogares, locales y empresas con confianza, calidad y atención al detalle.</p>
+  </header>
+
+  <nav>
+    <a href="#servicios">Servicios</a>
+    <a href="#quienes">Quiénes somos</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+
+  <section id="servicios">
+    <h2>Nuestros Servicios</h2>
+    <p>Nos especializamos en reformas integrales tanto para hogares como locales comerciales y empresas. 
+       Nuestro equipo cubre todas las áreas necesarias para transformar tu espacio.</p>
+
+    <div class="services-grid">
+      <div class="service-box">
+        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c" class="service-img" alt="Reformas de interiores">
+        <div class="service-content">
+          <div class="service-icon">🏠</div>
+          <h3>Reformas de interiores</h3>
+          <p>Diseño y transformación completa de cocinas, baños, salones y más.</p>
+        </div>
+      </div>
+      <div class="service-box">
+        <img src="https://images.unsplash.com/photo-1616628188460-6a6574a1a278" class="service-img" alt="Carpintería">
+        <div class="service-content">
+          <div class="service-icon">🛠</div>
+          <h3>Carpintería</h3>
+          <p>Muebles a medida, puertas, armarios empotrados y soluciones en madera.</p>
+        </div>
+      </div>
+      <div class="service-box">
+        <img src="https://images.unsplash.com/photo-1581092334807-7e0cdfbb6792" class="service-img" alt="Electricidad">
+        <div class="service-content">
+          <div class="service-icon">⚡</div>
+          <h3>Electricidad</h3>
+          <p>Instalaciones y mantenimiento eléctrico seguro y eficiente.</p>
+        </div>
+      </div>
+      <div class="service-box">
+        <img src="https://images.unsplash.com/photo-1616627457095-2eab0e862599" class="service-img" alt="Pintura y Pladur">
+        <div class="service-content">
+          <div class="service-icon">🎨</div>
+          <h3>Pintura y Pladur</h3>
+          <p>Acabados profesionales, paredes lisas, tabiques y techos de pladur.</p>
+        </div>
+      </div>
+      <div class="service-box">
+        <img src="https://images.unsplash.com/photo-1604145559206-3e2fd1ed853b" class="service-img" alt="Aluminio">
+        <div class="service-content">
+          <div class="service-icon">🔧</div>
+          <h3>Aluminio y cerramientos</h3>
+          <p>Ventanas, puertas y cerramientos en aluminio de alta calidad.</p>
+        </div>
+      </div>
+      <div class="service-box">
+        <img src="https://images.unsplash.com/photo-1577219491071-03a73c967895" class="service-img" alt="Otros servicios">
+        <div class="service-content">
+          <div class="service-icon">🔥</div>
+          <h3>Otros Servicios</h3>
+          <p>Desde fontanería hasta soluciones integrales para tu hogar o negocio.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="quienes">
+    <div class="why-container">
+      <div class="why-text">
+        <h2>¿Por qué elegirnos?</h2>
+        <p>En <b>Golden Reformas</b> creemos que cada espacio tiene el potencial de convertirse en un lugar único. 
+        Nuestro compromiso es transformar tu hogar o negocio con calidad, seriedad y dedicación. 
+        Trabajamos de la mano contigo para convertir tus ideas en realidad.</p>
+        <div class="why-points">
+          <div class="point">
+            <div class="point-icon">✔</div>
+            <div>
+              <h4>Calidad Garantizada</h4>
+              <p>Materiales de primera calidad y acabados profesionales.</p>
+            </div>
+          </div>
+          <div class="point">
+            <div class="point-icon">👷</div>
+            <div>
+              <h4>Equipo Experto</h4>
+              <p>Profesionales cualificados con años de experiencia.</p>
+            </div>
+          </div>
+          <div class="point">
+            <div class="point-icon">🔑</div>
+            <div>
+              <h4>Confianza</h4>
+              <p>Más de 500 proyectos completados con éxito.</p>
+            </div>
+          </div>
+          <div class="point">
+            <div class="point-icon">⏱</div>
+            <div>
+              <h4>Puntualidad</h4>
+              <p>Cumplimiento de plazos y compromiso total.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="why-image">
+        <img src="https://images.unsplash.com/photo-1600585154510-7c8d3c1189d7" alt="Interior moderno">
+        <div class="badge">15+ Años de experiencia</div>
+        <div class="counter">500+ Proyectos completados</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta">
+    <h2>¿Listo para transformar tu espacio?</h2>
+    <p>Solicita tu presupuesto gratuito y personalizado. Te responderemos en menos de 24 horas.</p>
+    <a href="#contacto">Pide tu presupuesto</a>
+  </div>
+
+  <section id="contacto">
+    <h2>Solicitar Presupuesto Gratuito</h2>
+    <div class="contact-container">
+      <div class="contact-info">
+        <h3>Información de Contacto</h3>
+        <p><b>Teléfono:</b> 606 709 898</p>
+        <p><b>Email:</b> info@goldenreformas.com</p>
+        <p><b>Ubicación:</b> Sant Adrià de Besòs, Barcelona</p>
+      </div>
+      <form class="contact-form" action="https://formspree.io/f/your_form_id" method="POST">
+        <h3>Solicitar Presupuesto</h3>
+        <label>Nombre completo *</label>
+        <input type="text" name="nombre" required>
+        <label>Email *</label>
+        <input type="email" name="email" required>
+        <label>Teléfono</label>
+        <input type="tel" name="telefono">
+        <label>Tipo de servicio *</label>
+        <select name="servicio" required>
+          <option value="">Selecciona un servicio</option>
+          <option value="reformas">Reformas de interiores</option>
+          <option value="carpinteria">Carpintería</option>
+          <option value="electricidad">Electricidad</option>
+          <option value="pintura">Pintura y Pladur</option>
+          <option value="aluminio">Aluminio y cerramientos</option>
+          <option value="otros">Otros Servicios</option>
+        </select>
+        <label>Rango de presupuesto</label>
+        <select name="presupuesto">
+          <option value="">Selecciona tu rango</option>
+          <option value="-3000">Menos de 3.000 €</option>
+          <option value="3000-10000">3.000 € - 10.000 €</option>
+          <option value="10000-20000">10.000 € - 20.000 €</option>
+          <option value="+20000">Más de 20.000 €</option>
+        </select>
+        <label>Descripción del proyecto *</label>
+        <textarea name="descripcion" required></textarea>
+        <button type="submit">Solicitar Presupuesto Gratuito</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Golden Reformas. Todos los derechos reservados.</p>
+  </footer>
+
+</body>
+</html>
